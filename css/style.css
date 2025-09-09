@@ -1,0 +1,218 @@
+@font-face {
+    font-family: 'PixelBit';
+    src: url(Pixel\ Bug.otf);
+}
+@font-face {
+    font-family: 'earthmightiest';
+    src: url(earthsmightiestrotate.ttf);
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #DCDCDC;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    padding-bottom: 60px;
+}
+
+/* Estilo do header */
+header {
+    background-color: #A9A9A9;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #888;
+    margin-bottom: 30px;
+}
+
+#titulo {
+    font-family: 'PixelBit';
+    font-size: 2.5rem;
+    color: #333;
+}
+
+h2 {
+    font-family: 'EarthMightiest';
+    font-size: 2.5rem;
+    color: #555;
+}
+
+h3 {
+    font-family: monospace;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Container principal - MODIFICADO */
+.tudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Estilo das caixas internas - MODIFICADO */
+.info {
+    flex: 1;
+    padding: 20px;
+    background-color: #8a8a8a;
+    border: 1px solid #666;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    justify-content: space-between;
+}
+
+/* DIV .DS MAIS LARGA - MODIFICADO */
+.ds {
+    flex: 1.5; /* Torna esta div duas vezes mais larga que a .info */
+    padding: 20px;
+    background-color: #8a8a8a;
+    border: 1px solid #666;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    justify-content: space-between;
+}
+
+/* Ajuste do texto dentro das divs */
+.info h1, .ds h1,
+.info h3, .ds h3 {
+    color: #f0f0f0;
+}
+
+/* Imagens */
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    max-height: 200px;
+    object-fit: contain;
+}
+
+hr {
+    margin: 15px 0;
+    border: 0;
+    height: 1px;
+    background: #aaa;
+    width: 100%;
+}
+
+/* Estilo do botão */
+.detalhes-btn {
+    background-color: #4A4A4A;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 15px 0;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+    align-self: center;
+}
+
+.detalhes-btn:hover {
+    background-color: #2E2E2E;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+.modal-title {
+    font-family: 'PixelBit', Arial, sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modal-list {
+    text-align: left;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.modal-list li {
+    margin-bottom: 8px;
+}
+
+/* Rodapé */
+footer {
+    background-color: #A9A9A9;
+    text-align: center;
+    padding: 15px;
+    border-top: 2px solid #888;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .tudo {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .ds {
+        flex: 1; /* Em mobile, volta ao tamanho normal */
+    }
+    
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+}

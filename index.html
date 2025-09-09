@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/icon.png" type="image/x-icon">
+    <title>Cursos Técnicos - Etec Darcy Pereira de Moraes</title>
+    <style>
+        /* Estilos para elementos criados pelo JavaScript */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            z-index: 99;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .modal-container {
+            background-color: #8a8a8a;
+            margin: 10% auto;
+            padding: 25px;
+            border: 2px solid #666;
+            width: 80%;
+            max-width: 650px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #666;
+        }
+        
+        .modal-title {
+            font-family: 'PixelBit', Arial, sans-serif;
+            font-size: 2rem;
+            color: #f0f0f0;
+            margin: 0;
+        }
+        
+        .modal-close {
+            color: #f0f0f0;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            color: #f0f0f0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .modal-list {
+            text-align: left;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+        
+        .modal-list li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        
+        .modal-list strong {
+            color: #e0e0e0;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 15px;
+            border-top: 2px solid #666;
+        }
+        
+        .modal-btn {
+            background-color: #4A4A4A;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        
+        .modal-btn:hover {
+            background-color: #2E2E2E;
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Estilo para o VLibras */
+        .vw-plugin-top-wrapper {
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <header>
+        <h1 id="titulo">Cursos Técnicos - Etec Darcy Pereira de Moraes</h1>
+        <h2>Itapetininga/SP</h2>
+    </header> 
+
+    <div class="tudo">
+        <div class="info">
+            <img src="img/info.gif" alt="Curso de Informática para Internet">
+            <h2>Curso de Informática para Internet</h2>
+            <hr>
+            <h3>O técnico em Informática para Internet cria e mantém sites e aplicativos web, integrando design, banco de dados e programação para a internet.</h3>
+            <button class="detalhes-btn" onclick="abrirModal('info')">Detalhes</button>
+        </div>
+
+        <div class="ds">
+            <img src="img/ds.gif" alt="Curso de Desenvolvimento de Sistemas">
+            <h2>Curso de Desenvolvimento de Sistemas</h2>
+            <hr>
+            <h3>O técnico em Desenvolvimento de Sistemas projeta, codifica e implementa sistemas computacionais, solucionando problemas e automatizando processos em diversas áreas.</h3>
+            <button class="detalhes-btn" onclick="abrirModal('ds')">Detalhes</button>
+        </div>
+    </div>
+
+    <footer>
+        <h2>2025 Etec Darcy Pereira de Moraes</h2>
+    </footer>
+
+    <script>
+        // Dados dos cursos (em vez de HTML estático)
+        const cursos = {
+            info: {
+                titulo: "Informática para Internet",
+                descricao: "O técnico em Informática para Internet cria e mantém sites e aplicativos web, integrando design, banco de dados e programação para a internet.",
+                periodo: "Tarde",
+                duracao: "3 anos",
+                areas: "Desenvolvimento Web, E-commerce, Marketing Digital, Suporte Técnico."
+            },
+            ds: {
+                titulo: "Desenvolvimento de Sistemas",
+                descricao: "O técnico em Desenvolvimento de Sistemas projeta, codifica e implementa sistemas computacionais, solucionando problemas e automatizando processos em diversas áreas.",
+                periodo: "Manhã",
+                duracao: "3 anos",
+                areas: "Desenvolvimento de Software, Análise de Sistemas, Banco de Dados, Testes de Software."
+            }
+        };
+
+        // Criar modal dinamicamente
+        function criarModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal-backdrop';
+            modal.id = 'modalCurso';
+            modal.innerHTML = `
+                <div class="modal-container">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="modalTitulo"></h2>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="modalDescricao"></p>
+                        <ul class="modal-list" id="modalLista">
+                            <li><strong>Período:</strong> <span id="modalPeriodo"></span></li>
+                            <li><strong>Duração:</strong> <span id="modalDuracao"></span></li>
+                            <li><strong>Áreas de Atuação:</strong> <span id="modalAreas"></span></li>
+                        </ul>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="modal-btn" onclick="fecharModal()">Fechar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Adicionar eventos
+            modal.querySelector('.modal-close').addEventListener('click', fecharModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) fecharModal();
+            });
+            
+            // Tecla ESC para fechar
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'block') {
+                    fecharModal();
+                }
+            });
+        }
+
+        // Abrir modal
+        function abrirModal(curso) {
+            let modal = document.getElementById('modalCurso');
+            
+            // Criar modal se não existir
+            if (!modal) {
+                criarModal();
+                modal = document.getElementById('modalCurso');
+            }
+            
+            // Preencher dados
+            document.getElementById('modalTitulo').textContent = cursos[curso].titulo;
+            document.getElementById('modalDescricao').textContent = cursos[curso].descricao;
+            document.getElementById('modalPeriodo').textContent = cursos[curso].periodo;
+            document.getElementById('modalDuracao').textContent = cursos[curso].duracao;
+            document.getElementById('modalAreas').textContent = cursos[curso].areas;
+            
+            // Exibir modal
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Impede scroll da página principal
+        }
+
+        // Fechar modal
+        function fecharModal() {
+            const modal = document.getElementById('modalCurso');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = ''; // Restaura scroll
+            }
+        }
+
+        // Inicializar VLibras
+        document.addEventListener('DOMContentLoaded', function() {
+            new window.VLibras.Widget('https://vlibras.gov.br/app');
+        });
+    </script>
+</body>
+</html>
